@@ -85,7 +85,6 @@ const styles = `
   figcaption { padding: 16px 20px; display: flex; align-items: baseline; gap: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
   figcaption p { max-width: none; flex: 1; }
   figcaption strong { color: var(--ink); }
-  .figure-download { white-space: nowrap; color: var(--teal-dark); display: inline-flex; align-items: center; gap: 5px; min-height: 32px; }
   details { border-top: 1px solid var(--line); }
   summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 56px; padding-block: 12px; color: var(--teal-dark); font-size: 14px; font-weight: 600; cursor: pointer; list-style: none; }
   summary::-webkit-details-marker { display: none; }
@@ -105,6 +104,10 @@ const styles = `
   .finding-copy p + p { margin-top: 16px; }
   .finding-copy strong { color: var(--ink); }
   .finding details { margin-top: 20px; }
+  .behavior-results { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--line); }
+  .behavior-results > h3 { margin-bottom: 24px; }
+  .behavior-results .score-scroll { max-width: 720px; margin-inline: auto; }
+  .behavior-results .figure { width: min(100%, 720px, 75svh); margin-inline: auto; }
   .score-table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 14px; font-variant-numeric: tabular-nums; }
   .score-table caption { text-align: left; margin-bottom: 8px; color: var(--muted); }
   .score-table th, .score-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); }
@@ -121,10 +124,11 @@ const styles = `
   .comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 32px; }
   .comparison-grid h3 { margin-bottom: 16px; }
   .comparison-grid p { color: var(--muted); }
+  .comparison-grid p + p { margin-top: 16px; }
   .text-link { color: var(--teal-dark); font-weight: 600; }
   .comparison-grid .text-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 12px; font-size: 14px; }
   .design { background: #163d3a; color: #f9f6eb; border-bottom: 0; }
-  .design h2 { max-width: 22ch; }
+  .design h2 { max-width: 30ch; }
   .design > .wrap > p { color: #ccded7; margin-top: 20px; }
   .principles { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 64px; margin-top: 40px; }
   .principles h3 { font-size: 24px; margin-bottom: 8px; }
@@ -186,17 +190,16 @@ const iconPaths = {
   plus: '<path d="M5 12h14M12 5v14"/>',
   close: '<path d="m6 6 12 12M6 18 18 6"/>',
   up: '<path d="M12 20V4m-6 6 6-6 6 6"/>',
-  download: '<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>',
 };
 function icon(name) {
   return `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name]}</svg>`;
 }
-function figure(preview, full, width, height, alt, caption, pdf = '', eager = false) {
-  return `<figure class="figure"><button class="figure-button" type="button" data-figure="${full}" data-alt="${alt}" aria-label="Expand figure: ${alt}"><img src="${preview}" width="${width}" height="${height}" alt="${alt}" loading="${eager ? 'eager' : 'lazy'}" decoding="async"><span class="expand-hint">${icon('expand')}</span></button><figcaption><p>${caption}</p>${pdf ? `<a class="figure-download" href="${pdf}" aria-label="Download figure PDF: ${alt}">PDF ${icon('download')}</a>` : ''}</figcaption></figure>`;
+function figure(preview, full, width, height, alt, caption, eager = false) {
+  return `<figure class="figure"><button class="figure-button" type="button" data-figure="${full}" data-alt="${alt}" aria-label="Expand figure: ${alt}"><img src="${preview}" width="${width}" height="${height}" alt="${alt}" loading="${eager ? 'eager' : 'lazy'}" decoding="async"><span class="expand-hint">${icon('expand')}</span></button><figcaption><p>${caption}</p></figcaption></figure>`;
 }
 function studyFigure(name, width, height, alt, caption) {
   const base = `assets/project/trials3/${name}`;
-  return figure(`${base}.png`, `${base}.svg`, width, height, alt, caption, `${base}.pdf`);
+  return figure(`${base}.png`, `${base}.svg`, width, height, alt, caption);
 }
 function example(id, label, text) {
   return `<li><a class="example" href="traces/#trace=${id}"><span><strong>${label}</strong> ${text}</span>${icon('arrow')}</a></li>`;
@@ -217,7 +220,7 @@ const markup = `
       <div class="trace-rule" aria-hidden="true"><svg viewBox="0 0 120 32" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 16h35c17 0 17-12 34-12h45M38 16c17 0 17 12 34 12h45"/><circle cx="3" cy="16" r="2" fill="currentColor"/><circle cx="117" cy="4" r="2" fill="currentColor"/><circle cx="117" cy="28" r="2" fill="currentColor"/></svg></div>
     </section></div>
     <section class="teaser" aria-label="Illustrative analytical trajectories"><div class="wrap">
-      ${figure('assets/project/agent-traces-teaser-l.png', 'assets/project/agent-traces-teaser-l.png', 1467, 810, 'Different routes through the same wine-analysis task.', '<strong>Same question. Different evidence.</strong> A human works through the interface; agents also use code, raw data, and prior knowledge.', '', true)}
+      ${figure('assets/project/agent-traces-teaser-l.png', 'assets/project/agent-traces-teaser-l.png', 1467, 810, 'Different routes through the same wine-analysis task.', '<strong>Same question. Different evidence.</strong> A human works through the interface; agents also use code, raw data, and prior knowledge.', true)}
     </div></section>
 
     <section class="section" id="methods" aria-labelledby="methods-title"><div class="wrap">
@@ -236,12 +239,12 @@ const markup = `
       <article class="finding">
         <div class="finding-intro"><h3>Similar outcomes.<br>Different analytical routes.</h3><div class="finding-copy"><p>Agents averaged <strong>78.7% mean score</strong>. GPT-5.5 and Opus 4.8 both succeeded on 93.3% of tasks at least once across three trials, yet GPT-5.5 worked on screen for only <strong>30.6%</strong> of its working rounds, versus <strong>69.9%</strong> for Opus.</p><p>Leaving the interface was often preemptive: GPT-5.5 substituted code before GUI friction in <strong>66.7%</strong> of runs.</p></div></div>
         ${studyFigure('work-visibility', 2200, 815, 'On-screen and off-screen work across 360 agent runs.', '<strong>Where the work happens.</strong> Mean share of working rounds per trajectory, excluding neutral rounds. N = 90 per model; 30 per task type per model.')}
-        <details><summary>Model scores and all 29 behaviors ${icon('plus')}</summary><div class="details-content">
+        <section class="behavior-results" aria-labelledby="behaviors-title"><h3 id="behaviors-title">Model scores and all 29 behaviors</h3>
           <div class="score-scroll"><table class="score-table"><caption>Mean rubric score, including partial credit · 90 runs per model</caption><thead><tr><th scope="col">GPT-5.4</th><th scope="col">GPT-5.5</th><th scope="col">Opus 4.8</th><th scope="col">Sonnet 5</th></tr></thead><tbody><tr><td>59.5%</td><td>85.3%</td><td>90.6%</td><td>79.2%</td></tr></tbody></table></div>
           ${studyFigure('behavior-profiles', 2200, 2161, 'Prevalence of 29 behaviors across 360 runs.', '<strong>Behavioral profiles.</strong> Gray bars: prevalence; ticks: cross-agent mean; colored bands: deviations in percentage points. Asterisks: exploratory within-task paired permutation tests, Holm-adjusted p &lt; .05.')}
           <p class="support-note">Overall pass@1 is 74.2%; pass@3 is 84.2%. These describe average binary success per run and success on a task at least once in three trials, respectively. Each model contributes 30 tasks, not 90 independent tasks.</p>
           <ul class="examples">${example('tr_759cc42b6b434d91', 'GPT-5.5 · LineUp.', 'Recovers data from application bundles and analyzes it in code.')}${example('tr_aee13c5d7b73c83c', 'Opus 4.8 · LIT.', 'Repairs the visual route, then verifies the result with code.')}</ul>
-        </div></details>
+        </section>
       </article>
       <article class="finding">
         <div class="finding-intro"><h3>Switching tools can move the failure.</h3><div class="finding-copy"><p>Agents recovered in the interface, switched to code, or left GUI failures unresolved. Misgrounded or fabricated evidence followed <strong>97/259 GUI-friction records</strong> and <strong>28/130 engineering-error trajectories</strong>.</p><p>A recovery route did not necessarily restore valid evidence. The two counts use different units and describe pathways, not a causal advantage for code.</p></div></div>
@@ -257,12 +260,21 @@ const markup = `
 
     <section class="section" id="comparisons" aria-labelledby="comparisons-title"><div class="wrap">
       <h2 id="comparisons-title">The interface plays a different role.</h2>
-      <div class="comparison-grid"><article><h3>For people, an analytical workspace</h3><p>Humans explored controls, estimated visual patterns, and revised hypotheses. Participants averaged <strong>94.0%</strong>, versus <strong>78.7%</strong> for agents, with similar mean acting times. Agents moved off screen in 55.0% of runs.</p><a class="text-link" href="traces/">Explore trace examples ${icon('arrow')}</a></article><article><h3>For web agents, a route to information</h3><p>In 120 GAIA traces, direct GUI manipulation made up only <strong>1.8% of 1,924 calls</strong>. Off-screen work can replace information retrieval on the web. In VA, it can replace the analysis that produces the evidence.</p><a class="text-link" href="gaia/">Explore GAIA summaries ${icon('arrow')}</a></article></div>
+      <div class="comparison-grid"><article><h3>For people, an analytical workspace</h3>
+        <p>Across 120 human and 360 agent runs, participants averaged <strong>94.0%</strong>, versus <strong>78.7%</strong> for agents. Mean acting times were similar: 152 seconds for people and 159 seconds for agents.</p>
+        <p>People explored unfamiliar controls, estimated patterns from position, shape, and color, and revised hypotheses as evidence accumulated. Their analysis stayed comparatively continuous in the shared interface; agents moved off screen in <strong>55.0% of runs</strong>.</p>
+        <p>Recognizing a control did not guarantee using it successfully. In a Gapminder task, agents quickly found the year slider but edited the URL instead, while three participants found it more slowly and operated it successfully.</p>
+        <a class="text-link" href="traces/">Explore trace examples ${icon('arrow')}</a></article>
+      <article><h3>For web agents, a route to information</h3>
+        <p>Across 120 GAIA traces, search and shell accounted for <strong>28.4%</strong> and <strong>32.9%</strong> of 1,924 calls; direct GUI manipulation accounted for only <strong>1.8%</strong>.</p>
+        <p>On the general web, off-screen work can replace the route to existing information. In visual analytics, it can replace the procedure that creates the evidence: filtering, transforming, aggregating, and comparing data.</p>
+        <p>For the same movie-analysis task, some agents computed correlations from raw data while others inspected or built charts. Similar answers therefore need not leave an equally inspectable record of how they were produced.</p>
+        <a class="text-link" href="gaia/">Explore GAIA summaries ${icon('arrow')}</a></article></div>
       <p class="support-note">Linked replay examples retain the original first-trial collection; the figures above cover all three trials.</p>
     </div></section>
 
     <section class="section design" id="design" aria-labelledby="design-title"><div class="wrap">
-      <h2 id="design-title">Keep the evidence in view.</h2><p>Shared VA workspaces should connect visual and computational work so people can inspect, revise, and steer the analysis.</p>
+      <h2 id="design-title">Takeaways for Reliable Human–Agent Collaboration</h2><p>Shared VA workspaces should connect visual and computational work so people can inspect, revise, and steer the analysis.</p>
       <div class="principles"><article><h3>Make intent steerable</h3><p>Expose assumptions and scope changes so people can revise the question as evidence develops.</p></article><article><h3>Reconcile work visually</h3><p>Turn off-screen results into editable filters, views, and source-linked annotations.</p></article><article><h3>Make evidence legible</h3><p>Show mappings and uncertainty, and surface disagreements between visual and computed evidence.</p></article><article><h3>Support analytical branches</h3><p>Let people compare, merge, revise, or reject agent contributions before they enter a shared conclusion.</p></article></div>
     </div></section>
   </main>
