@@ -177,7 +177,7 @@ const markup = `
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="./" aria-label="WebVA project home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>WebVA</strong><small>Agent Traces</small></span></a>
-    <nav class="site-nav" aria-label="Primary navigation"><a class="nav-current" href="./" aria-current="page">Project</a><a href="analysis/">Trial-1 analysis</a><a href="traces/">Trace examples</a><a href="gaia/">GAIA</a><a class="github-link" href="https://github.com/ppphhhleo/webVA-agent-traces" target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a></nav>
+    <nav class="site-nav" aria-label="Primary navigation"><a class="nav-current" href="./" aria-current="page">Project</a><a href="traces/">Trace examples</a><a href="gaia/">GAIA</a><a class="github-link" href="https://github.com/ppphhhleo/webVA-agent-traces" target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a></nav>
   </header>
   <main id="main">
     <div class="hero-shell" id="top">
