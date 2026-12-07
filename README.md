@@ -10,6 +10,34 @@ The root route follows the paper's structure and presents the study, headline fi
 
 The repository contains only the static viewer. Sanitized trajectory JSON and screenshots are stored separately in Amazon S3 and loaded at runtime. Updating this viewer therefore updates the presentation of every existing trace without regenerating trace-specific HTML.
 
+## Three-trial project-page figures
+
+The landing page uses the updated manuscript's 360 Web VA agent runs (four
+models × 30 tasks × three trials), alongside 120 human VA runs and 120 archival
+GAIA traces: 600 trajectories in total. Its abstract, methods, quantitative
+findings, and figure captions describe this expanded analysis. The interactive
+`/analysis/` dashboard and linked replay examples retain the original first-trial
+collection and annotations, and are labeled accordingly.
+
+The five updated figures in `assets/project/trials3/` are exported directly from
+the manuscript's study diagram and three-trial PDFs. Each has an unchanged source
+PDF, a 2200-pixel PNG preview, and an SVG with outlined text for expanded viewing.
+`manifest.json` records source-relative filenames, SHA-256 hashes, dimensions,
+and cohort counts. The conceptual wine-task teaser is unchanged in the updated
+manuscript and remains an illustrative example, not a corpus summary.
+
+To refresh the figure assets from a revised manuscript (requires PyMuPDF):
+
+```bash
+python3 scripts/export_project_figures.py /path/to/manuscript
+```
+
+The source figures are `figs/agent-traces-pipeline.pdf` and
+`figs/trials3/{working_round_share,combined_bullet_all30,friction_flows_stacked,evidence_visibility_both}.pdf`.
+If figure aspect ratios or results change, update the landing-page dimensions,
+captions, and corresponding claims together. Historical assets outside `trials3/`
+are retained for the original companion resources.
+
 ## Public data contract
 
 The published collection contains only:

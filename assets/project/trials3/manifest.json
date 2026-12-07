@@ -1,0 +1,42 @@
+{
+  "cohort": {
+    "va_agent": 360,
+    "human": 120,
+    "gaia": 120,
+    "tasks": 30,
+    "models": 4,
+    "trials_per_model_task": 3
+  },
+  "figures": {
+    "study-design": {
+      "source": "figs/agent-traces-pipeline.pdf",
+      "source_sha256": "a22e94ba6b463dcceec512a481a6ce047acfce15fabcfd54d4057e26f3ee0e36",
+      "width": 2200,
+      "height": 608
+    },
+    "work-visibility": {
+      "source": "figs/trials3/working_round_share.pdf",
+      "source_sha256": "0648b5379a663469274eff8cc421011d9b1909c099d79461433b3aea8d9b7f27",
+      "width": 2200,
+      "height": 815
+    },
+    "behavior-profiles": {
+      "source": "figs/trials3/combined_bullet_all30.pdf",
+      "source_sha256": "dadfc025fb4aafda8e0f6f67853632e676894114c3d04d06c6fc7a3f69b0f77b",
+      "width": 2200,
+      "height": 2161
+    },
+    "friction-pathways": {
+      "source": "figs/trials3/friction_flows_stacked.pdf",
+      "source_sha256": "47cd06c6d9413d7dea5c2a3984b77e2c9c42753f4e9cde842ee84dd0483a1edf",
+      "width": 2200,
+      "height": 1583
+    },
+    "evidence-visibility": {
+      "source": "figs/trials3/evidence_visibility_both.pdf",
+      "source_sha256": "e6f08fdd3f2c06987cfd95d5c04878f26751006b0b9ee4bc102c49a0262c5bb2",
+      "width": 2200,
+      "height": 1199
+    }
+  }
+}
