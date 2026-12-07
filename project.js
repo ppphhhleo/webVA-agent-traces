@@ -76,7 +76,7 @@ const styles = `
   .section-heading h2 { max-width: 18ch; }
   .study-line { margin-block: 24px; color: var(--muted); }
   .study-line strong { color: var(--ink); }
-  .figure { background: var(--panel); border: 1px solid var(--line); }
+  .figure { width: min(100%, 960px, calc(70svh * var(--figure-ratio))); margin-inline: auto; background: var(--panel); border: 1px solid var(--line); }
   .figure-button { position: relative; display: block; width: 100%; padding: 0; background: var(--panel); border: 0; cursor: zoom-in; }
   .figure-button:focus-visible { outline-offset: -4px; }
   .figure-button img { object-fit: contain; }
@@ -195,7 +195,7 @@ function icon(name) {
   return `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name]}</svg>`;
 }
 function figure(preview, full, width, height, alt, caption, eager = false) {
-  return `<figure class="figure"><button class="figure-button" type="button" data-figure="${full}" data-alt="${alt}" aria-label="Expand figure: ${alt}"><img src="${preview}" width="${width}" height="${height}" alt="${alt}" loading="${eager ? 'eager' : 'lazy'}" decoding="async"><span class="expand-hint">${icon('expand')}</span></button><figcaption><p>${caption}</p></figcaption></figure>`;
+  return `<figure class="figure" style="--figure-ratio: ${width / height}"><button class="figure-button" type="button" data-figure="${full}" data-alt="${alt}" aria-label="Expand figure: ${alt}"><img src="${preview}" width="${width}" height="${height}" alt="${alt}" loading="${eager ? 'eager' : 'lazy'}" decoding="async"><span class="expand-hint">${icon('expand')}</span></button><figcaption><p>${caption}</p></figcaption></figure>`;
 }
 function studyFigure(name, width, height, alt, caption) {
   const base = `assets/project/trials3/${name}`;
