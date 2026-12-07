@@ -121,6 +121,16 @@ const styles = `
   .score-table caption { text-align: left; margin-bottom: 8px; color: var(--muted); }
   .score-table th, .score-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); }
   .score-table th { font-weight: 600; }
+  .score-table th:not(:first-child), .score-table td { text-align: right; }
+  .score-table th[scope="row"] { white-space: nowrap; }
+  .metric-note { max-width: 720px; margin: -8px auto 28px; color: var(--muted); font-size: 13px; }
+  .model-profiles { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 48px; margin-top: 32px; }
+  .model-profile { border-top: 1px solid var(--line); padding-top: 20px; }
+  .model-profile h4 { margin: 0 0 12px; font-family: var(--serif); font-size: 23px; font-weight: 500; line-height: 1.3; text-wrap: balance; }
+  .model-profile p { color: var(--muted); font-size: 15px; }
+  .model-profile p strong { color: var(--ink); }
+  .model-profile .example { margin-top: 12px; align-items: start; }
+  .model-profile .example .icon { margin-top: 3px; }
   .score-scroll { overflow-x: auto; }
   .examples { list-style: none; padding: 0; margin: 20px 0 0; }
   .examples li + li { border-top: 1px solid var(--line); }
@@ -177,7 +187,7 @@ const styles = `
     .section-heading h2, .finding-intro h3 { max-width: none; }
     .finding { padding-block: 36px; }
     .findings { padding-bottom: 0; }
-    .methods-grid, .comparison-grid, .principles { grid-template-columns: 1fr; gap: 28px; }
+    .methods-grid, .comparison-grid, .principles, .model-profiles { grid-template-columns: 1fr; gap: 28px; }
     .comparison-grid { margin-top: 24px; }
     figcaption { padding: 12px 14px; flex-direction: column; gap: 4px; }
     .expand-hint { right: 4px; top: 4px; width: 32px; height: 32px; }
@@ -252,10 +262,21 @@ const markup = `
         <div class="finding-intro"><h3>Similar outcomes.<br>Different analytical routes.</h3><div class="finding-copy"><p>Agents averaged <strong>78.7% mean score</strong>. GPT-5.5 and Opus 4.8 both succeeded on 93.3% of tasks at least once across three trials, yet GPT-5.5 worked on screen for only <strong>30.6%</strong> of its working rounds, versus <strong>69.9%</strong> for Opus.</p><p>Leaving the interface was often preemptive: GPT-5.5 substituted code before GUI friction in <strong>66.7%</strong> of runs.</p></div></div>
         ${studyFigure('work-visibility', 2200, 815, 'On-screen and off-screen work across 360 agent runs.', '<strong>Where the work happens.</strong> Mean share of working rounds per trajectory, excluding neutral rounds. N = 90 per model; 30 per task type per model.')}
         <section class="behavior-results" aria-labelledby="behaviors-title"><h3 id="behaviors-title">Model scores and all 29 behaviors</h3>
-          <div class="score-scroll"><table class="score-table"><caption>Mean rubric score, including partial credit · 90 runs per model</caption><thead><tr><th scope="col">GPT-5.4</th><th scope="col">GPT-5.5</th><th scope="col">Opus 4.8</th><th scope="col">Sonnet 5</th></tr></thead><tbody><tr><td>59.5%</td><td>85.3%</td><td>90.6%</td><td>79.2%</td></tr></tbody></table></div>
+          <div class="score-scroll"><table class="score-table"><caption>30 tasks × 3 trials · 90 runs per model</caption><thead><tr><th scope="col">Model</th><th scope="col">Mean score</th><th scope="col">pass@1</th><th scope="col">pass@3</th></tr></thead><tbody>
+            <tr><th scope="row">GPT-5.4</th><td>59.5%</td><td>50.0%</td><td>66.7%</td></tr>
+            <tr><th scope="row">GPT-5.5</th><td>85.3%</td><td>82.2%</td><td>93.3%</td></tr>
+            <tr><th scope="row">Opus 4.8</th><td>90.6%</td><td>85.6%</td><td>93.3%</td></tr>
+            <tr><th scope="row">Sonnet 5</th><td>79.2%</td><td>78.9%</td><td>83.3%</td></tr>
+          </tbody></table></div>
+          <p class="metric-note">Mean score includes partial credit. pass@1 is average binary success per run; pass@3 is success on a task at least once across three trials.</p>
           ${studyFigure('behavior-profiles', 2200, 2161, 'Prevalence of 29 behaviors across 360 runs.', '<strong>Behavioral profiles.</strong> Gray bars: prevalence; ticks: cross-agent mean; colored bands: deviations in percentage points. Asterisks: exploratory within-task paired permutation tests, Holm-adjusted p &lt; .05.')}
-          <p class="support-note">Overall pass@1 is 74.2%; pass@3 is 84.2%. These describe average binary success per run and success on a task at least once in three trials, respectively. Each model contributes 30 tasks, not 90 independent tasks.</p>
-          <ul class="examples">${example('tr_759cc42b6b434d91', 'GPT-5.5 · LineUp.', 'Recovers data from application bundles and analyzes it in code.')}${example('tr_aee13c5d7b73c83c', 'Opus 4.8 · LIT.', 'Repairs the visual route, then verifies the result with code.')}</ul>
+          <div class="model-profiles">
+            <article class="model-profile"><h4>GPT-5.4 · Visible work, fragile grounding</h4><p>Misgrounded GUI manipulation appears in <strong>70.0%</strong> of runs and misgrounded final evidence in <strong>52.2%</strong>. Staying in the interface often leaves silent state errors unresolved: a click or apparent selection does not establish that the intended view is active.</p><a class="example" href="traces/#trace=tr_7eaf20e2ecf1282f"><span><strong>Embedding Atlas · Unverified visual claims.</strong> Repeated clicks and scrolling end in a full-credit wine summary that describes charts the agent never successfully built.</span>${icon('arrow')}</a></article>
+            <article class="model-profile"><h4>GPT-5.5 · Computation before interaction</h4><p>Preemptive code substitution appears in <strong>66.7%</strong> of runs, and <strong>56.7%</strong> deliver computed evidence. The agent often replaces the rendered view with data and code before GUI friction arises, leaving the answer’s basis outside the shared interface.</p><a class="example" href="traces/#trace=tr_759cc42b6b434d91"><span><strong>LineUp · Recovering the underlying data.</strong> Inspects application resources and JavaScript bundles, then computes the soccer result from the extracted dataset.</span>${icon('arrow')}</a></article>
+            <article class="model-profile"><h4>Opus 4.8 · Visual work with code support</h4><p>Visual inspection appears in <strong>71.1%</strong> of runs. Code supplements visual analysis in <strong>14.4%</strong>, the highest share among models. This mixed strategy can support cross-checking between a visible result and an independent computation.</p><a class="example" href="traces/#trace=tr_16accedd47386226"><span><strong>LIT · Checking both routes.</strong> Repairs a table search, checks the selected penguins in code, and uses the interface’s indexes in its answer.</span>${icon('arrow')}</a></article>
+            <article class="model-profile"><h4>Sonnet 5 · Persistent switching, costly loops</h4><p>Visual inspection appears in <strong>77.8%</strong> of runs, code retreat after GUI friction in <strong>34.4%</strong>, and stalled engineering in <strong>32.2%</strong>. Frequent inspection and recovery attempts can become extended loops without producing an answer.</p><a class="example" href="traces/#trace=tr_4c29dca0e244dc14"><span><strong>LineUp · Recovery without completion.</strong> Alternates between data-access attempts and GUI interaction, reaching the 100-round limit without a final answer.</span>${icon('arrow')}</a></article>
+          </div>
+          <p class="support-note">Profiles summarize behavior prevalence across 90 runs per model. Each replay illustrates one first-trial trajectory; the behavioral figure covers all 360 runs.</p>
         </section>
       </article>
       <article class="finding">
