@@ -48,6 +48,14 @@ const styles = `
   .site-nav a { min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; text-decoration: none; transition: color 160ms; }
   .site-nav a:hover, .site-nav [aria-current] { color: var(--teal-dark); }
   .site-nav [aria-current] { text-decoration: underline; }
+  /* Static grain sits behind content; figures and controls remain unobscured. */
+  .hero-shell, .teaser, .design { position: relative; isolation: isolate; }
+  .hero-shell::before, .teaser::before, .design::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: url('assets/project/paper-grain.png') repeat;
+    background-size: 192px 192px; opacity: .1; mix-blend-mode: multiply;
+  }
+  .design::before { opacity: .42; mix-blend-mode: soft-light; }
   .hero-shell { background: var(--paper); }
   .hero { padding-block: 72px 32px; }
   h1 { max-width: 1040px; font-size: clamp(40px, 5.2vw, 70px); line-height: 1.07; letter-spacing: -.035em; }
@@ -175,6 +183,9 @@ const styles = `
     .score-table th, .score-table td { padding: 8px; font-size: 12px; }
     .footer-inner { align-items: start; flex-direction: column; gap: 8px; }
     dialog { padding-inline: 8px; }
+  }
+  @media (forced-colors: active) {
+    .hero-shell::before, .teaser::before, .design::before { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
