@@ -49,20 +49,21 @@ const styles = `
   .site-nav a:hover, .site-nav [aria-current] { color: var(--teal-dark); }
   .site-nav [aria-current] { text-decoration: underline; }
   /* Static grain sits behind content; figures and controls remain unobscured. */
-  .hero-shell, .teaser, .design { position: relative; isolation: isolate; }
-  .hero-shell::before, .teaser::before, .design::before {
-    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  .hero-shell, .teaser, .design, .button-link { position: relative; isolation: isolate; }
+  .hero-shell::before, .teaser::before, .design::before, .button-link::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
     background: url('assets/project/paper-grain.png') repeat;
     background-size: 192px 192px; opacity: .1; mix-blend-mode: multiply;
   }
   .design::before { opacity: .42; mix-blend-mode: soft-light; }
+  .button-link::before { opacity: .3; mix-blend-mode: soft-light; }
   .hero-shell { background: var(--paper); }
   .hero { padding-block: 72px 32px; }
   h1 { max-width: 1040px; font-size: clamp(40px, 5.2vw, 70px); line-height: 1.07; letter-spacing: -.035em; }
   .subtitle { margin-top: 20px; color: var(--teal-dark); font-family: var(--serif); font-size: clamp(21px, 2.2vw, 28px); line-height: 1.35; }
   .hero-intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: end; margin-top: 32px; }
   .hero-lead { max-width: 62ch; color: var(--muted); font-size: 18px; }
-  .button-link { display: inline-flex; align-items: center; justify-content: center; gap: 16px; min-height: 48px; padding: 12px 20px; background: var(--teal-dark); color: white; text-decoration: none; font-size: 14px; font-weight: 600; border-radius: 4px; transition: background 160ms; }
+  .button-link { display: inline-flex; align-items: center; justify-content: center; gap: 16px; min-height: 48px; padding: 12px 20px; background: var(--teal-dark); color: white; text-decoration: none; font-size: 14px; font-weight: 600; border-radius: 8px; transition: background 160ms; }
   .button-link:hover { background: #0b4947; }
   .button-link:focus-visible { outline-offset: 4px; }
   .button-link .icon { transition: transform 180ms var(--ease); }
@@ -84,8 +85,8 @@ const styles = `
   .section-heading h2 { max-width: 18ch; }
   .study-line { margin-block: 24px; color: var(--muted); }
   .study-line strong { color: var(--ink); }
-  .figure { width: min(100%, 960px, calc(70svh * var(--figure-ratio))); margin-inline: auto; background: var(--panel); border: 1px solid var(--line); }
-  .figure-button { position: relative; display: block; width: 100%; padding: 0; background: var(--panel); border: 0; cursor: zoom-in; }
+  .figure { width: min(100%, 960px, calc(70svh * var(--figure-ratio))); margin-inline: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+  .figure-button { position: relative; display: block; width: 100%; padding: 12px; background: var(--panel); border: 0; border-radius: 14px 14px 0 0; cursor: zoom-in; }
   .figure-button:focus-visible { outline-offset: -4px; }
   .figure-button img { object-fit: contain; }
   .expand-hint { position: absolute; right: 10px; top: 10px; width: 36px; height: 36px; display: grid; place-items: center; background: #ffffffed; color: var(--teal-dark); border: 1px solid var(--line); border-radius: 4px; opacity: .8; transition: opacity 160ms, background 160ms; }
@@ -185,7 +186,7 @@ const styles = `
     dialog { padding-inline: 8px; }
   }
   @media (forced-colors: active) {
-    .hero-shell::before, .teaser::before, .design::before { display: none; }
+    .hero-shell::before, .teaser::before, .design::before, .button-link::before { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
